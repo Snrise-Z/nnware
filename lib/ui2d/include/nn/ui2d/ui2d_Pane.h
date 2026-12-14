@@ -26,6 +26,11 @@ public:
 
 }  // namespace nn::ui2d::detail
 
+namespace nn::font {
+template <typename T>
+class TagProcessorBase;
+}  // namespace nn::font
+
 namespace nn::ui2d {
 class AnimTransform;
 class Layout;
@@ -40,7 +45,21 @@ class Pane : public detail::PaneBase {
 public:
     NN_RUNTIME_TYPEINFO_BASE();
 
-    struct CalculateContext;
+    /// The state a pane and its children are calculated with, set up by the layout that owns the
+    /// pane.
+    struct CalculateContext {
+        void Set(const DrawInfo&, const Layout*);
+
+        const void* mGraphicsData;              // 0x00
+        const util::MatrixT4x3fType* mBaseMtx;  // 0x08
+        util::Float2 mScale;                    // 0x10
+        float mAlphaScale;                      // 0x18
+        bool mAdjustLocation;                   // 0x1c
+        bool mIgnoreInvisible;                  // 0x1d
+        bool mIgnoreInfluencedAlpha;            // 0x1e
+        bool mForceCalculate;                   // 0x1f
+        const Layout* mLayout;                  // 0x20
+    };
 
     typedef util::IntrusiveList<Pane, util::IntrusiveListMemberNodeTraits<
                                           detail::PaneBase, &detail::PaneBase::m_Link, Pane>>
@@ -67,6 +86,7 @@ public:
     virtual void BindAnimation(AnimTransform*, bool, bool);
     virtual void UnbindAnimation(AnimTransform*, bool);
     virtual void UnbindAnimationSelf(AnimTransform*);
+    virtual void m19(DrawInfo&, CalculateContext&, bool);
     virtual void Calculate(DrawInfo&, CalculateContext&, bool);
     virtual void Draw(DrawInfo&, gfx::CommandBuffer&);
     virtual void DrawSelf(DrawInfo&, gfx::CommandBuffer&);
@@ -74,6 +94,7 @@ public:
     void SetName(const char*);
     const char* GetName() const { return mPanelName; }
     void SetUserData(const char*);
+    void SetTagProcessor(font::TagProcessorBase<unsigned short>*);
     Material* GetMaterial() const;
     const ResExtUserData* FindExtUserDataByName(const char*) const;
     void AppendChild(Pane*);
