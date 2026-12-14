@@ -33,6 +33,7 @@ class DrawInfo;
 class ResPane;
 struct BuildArgSet;
 class Material;
+class ResExtUserData;
 struct ResExtUserDataList;
 
 class Pane : public detail::PaneBase {
@@ -71,8 +72,10 @@ public:
     virtual void DrawSelf(DrawInfo&, gfx::CommandBuffer&);
 
     void SetName(const char*);
+    const char* GetName() const { return mPanelName; }
     void SetUserData(const char*);
     Material* GetMaterial() const;
+    const ResExtUserData* FindExtUserDataByName(const char*) const;
     void AppendChild(Pane*);
     void PrependChild(Pane*);
     void InsertChild(Pane*, Pane*);
@@ -125,6 +128,8 @@ public:
 
     const util::MatrixT4x3fType& GetMtx() const { return mMtx; }
 
+    Pane* GetParent() const { return mParent; }
+
 protected:
     virtual void LoadMtx(DrawInfo&);
     virtual Pane* FindPaneByNameRecursive(const char*);
@@ -172,7 +177,13 @@ private:
     uint8_t mFlagEx;
     uint32_t mSystemDataFlags;
     Layout* mLayout;
+
+protected:
+    /// The pane's local matrix. Derived panes (e.g. the capture panes) set it directly when they
+    /// build their own transform.
     util::MatrixT4x3fType mMtx;
+
+private:
     const util::MatrixT4x3fType* mUserMtx;
     const ResExtUserDataList* mExtUserDataList;
     void* mAnimExtUserData;
