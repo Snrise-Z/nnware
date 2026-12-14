@@ -4,6 +4,9 @@
 
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+
 #include <nn/gfx/gfx_Types.h>
 #include <nn/vfx/vfx_Config.h>
 #include <nn/vfx/vfx_Types.h>
@@ -91,6 +94,28 @@ public:
     void RegisterSamplerToDescriptorPool(bool (*)(gfx::DescriptorSlot*, const gfx::Sampler&, void*),
                                          void*);
 
-    char _0[0x1700];
+    uint8_t _8[0x1258];  // 0x08
+
+    // Per-frame emitter and particle statistics, accumulated while the emitter sets are
+    // calculated.  The derived sead::ptcl::PtclSystem reads them from its base and mirrors them
+    // for its own debug output.
+    uint32_t mEmitterSetCount;         // 0x1260
+    uint32_t mEmitterCount;            // 0x1264
+    uint32_t mCalculatedEmitterCount;  // 0x1268
+    uint32_t mParticleCount;           // 0x126c
+    uint32_t mParticleCount0;          // 0x1270
+    uint32_t mParticleCount1;          // 0x1274
+    uint32_t mParticleCount2;          // 0x1278
+    uint32_t mEmitterCountLod0;        // 0x127c
+    uint32_t mEmitterCountLod1;        // 0x1280
+    uint32_t mEmitterCountLod2;        // 0x1284
+    uint32_t mParticleCount3;          // 0x1288
+    uint32_t mParticleCount4;          // 0x128c
+
+    uint8_t _1290[0x1708 - 0x1290];  // 0x1290
 };
+
+static_assert(offsetof(System, mEmitterSetCount) == 0x1260, "System emitter set count offset");
+static_assert(offsetof(System, mParticleCount4) == 0x128c, "System particle count offset");
+static_assert(sizeof(System) == 0x1708, "System size mismatch");
 }  // namespace nn::vfx
