@@ -75,6 +75,7 @@ public:
     static void FreeMemory(void* src);
 
     Pane* GetPane() const { return mPane; }
+    void SetPane(Pane* pane) { mPane = pane; }
 
 private:
     uint64_t _8;
