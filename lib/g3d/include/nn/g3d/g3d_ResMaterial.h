@@ -6,7 +6,10 @@
 
 #include <cstdint>
 
+#include <nn/g3d/g3d_ResRenderInfo.h>
 #include <nn/gfx/gfx_Types.h>
+#include <nn/util/util_BinTypes.h>
+#include <nn/util/util_ResDic.h>
 
 namespace nn::g3d {
 
@@ -21,8 +24,12 @@ public:
     void Cleanup(gfx::Device*);
     void Reset();
     void Reset(uint32_t);
+    const nn::g3d::ResRenderInfo* FindRenderInfo(char const* name) const;
 
-    uint8_t _0[0xB4];
+    uint8_t _0[0x18];                                    // 0x00
+    nn::util::BinTPtr<ResRenderInfo> pRenderInfoArray;   // 0x18
+    nn::util::BinTPtr<nn::util::ResDic> pRenderInfoDic;  // 0x20
+    uint8_t _28[0x8C];                                   // 0x28
 };
 
 }  // namespace nn::g3d
