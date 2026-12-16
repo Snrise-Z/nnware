@@ -14,8 +14,11 @@ namespace nn::atk {
 class SoundActor;
 class SoundPlayer;
 
+/// Selects how the sound is mixed into the output channels. The default mode uses the sound's
+/// pan and volume; the speaker balance mode applies explicit per-channel mix parameters.
 enum MixMode {
-
+    MixMode_Default = 0,
+    MixMode_SpeakerBalance = 1,
 };
 
 namespace detail {

@@ -2,6 +2,10 @@
 
 namespace nn::atk::detail {
 
+void BasicSound::SetMixMode(nn::atk::MixMode mixMode) {
+    mMixMode = mixMode;
+}
+
 void BasicSound::SetFxSend(nn::atk::AuxBus bus, float volume) {
     mFxSend[static_cast<uint32_t>(bus)] = volume;
 }
