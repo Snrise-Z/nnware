@@ -75,6 +75,9 @@ public:
     static void* AllocateMemory(size_t size) { return AllocateMemory(size, 4); }
     static void FreeMemory(void* src);
 
+    /// User data passed to the allocation hooks registered with SetAllocator().
+    static void* GetAllocateUserData() { return g_pAllocateUserData; }
+
     Pane* GetPane() const { return mPane; }
     void SetPane(Pane* pane) { mPane = pane; }
 
