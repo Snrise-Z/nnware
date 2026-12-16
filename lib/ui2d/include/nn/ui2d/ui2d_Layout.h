@@ -9,6 +9,7 @@
 #include <nn/font/font_Util.h>
 #include <nn/gfx/gfx_Device.h>
 #include <nn/ui2d/ui2d_LayoutNameView.h>
+#include <nn/ui2d/ui2d_Types.h>
 
 namespace nn::font {
 template <typename T>
@@ -77,13 +78,14 @@ public:
     Pane* GetPane() const { return mPane; }
     void SetPane(Pane* pane) { mPane = pane; }
 
+    const Size& GetSize() const { return mSize; }
+
 private:
     uint64_t _8;
     uint64_t _10;
     Pane* mPane;
     uint64_t _20;
-    float _28;
-    float _2c;
+    Size mSize;  // 0x28
     uint64_t _30;
 
     uint64_t _40;
