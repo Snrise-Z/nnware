@@ -6,6 +6,10 @@
 
 #include <cstdint>
 
+#include <nn/atk/MixParameter.h>
+#include <nn/atk/atk_AuxBus.h>
+#include <nn/atk/detail/HardwareManager.h>
+
 namespace nn::atk {
 class SoundActor;
 class SoundPlayer;
@@ -89,6 +93,16 @@ public:
     float GetSurroundPan() const;
     void SetMainSend(float);
     float GetMainSend() const;
+    void SetFxSend(nn::atk::AuxBus bus, float volume);
+    void SetOutputChannelMixParameter(nn::atk::OutputDevice device, uint32_t channelIndex,
+                                      nn::atk::MixParameter parameter);
+
+    /// Output volume and speaker gains of one output device.
+    struct OutputParam {
+        float volume;                           // 0x00
+        float _04;                              // 0x04
+        nn::atk::MixParameter mixParameter[3];  // 0x08
+    };
 
     uint64_t* _8;                        // nn::atk::detail::PlayerHeap*
     uint64_t* _10;                       // nn::atk::SoundHandle*
@@ -97,38 +111,37 @@ public:
     uint64_t* _28;                       // nn::atk::SoundActor*
     uint64_t* _30;                       // nn::atk::detail::ExternalSoundPlayer*
     uint64_t* _38;                       // nn::atk::SoundArchive*
-    uint8_t _40[0xF0 - 0x40];
-    int32_t mPriority;  // _F0
-    uint32_t _f4;
-    uint32_t _f8;
-    int32_t mAutoStopCounter;  // _FC
-    uint64_t _100;
-    uint32_t mID;  // _108
-    uint32_t _10C;
-    uint32_t _110;
-    uint32_t _114;
-    float mInitialVolume;  // _118
-    float mPitch;          // _11C
-    float mLpfFreq;        // _120
-    float _124;
-    uint32_t mOutputLine;  // _128
-    float _12C;
-    float mVolume;  // _130
-    uint32_t _134;
-    uint32_t _138;
-    nn::atk::MixMode mMixMode;  // _13C
-    float mPan;                 // _140
-    float mSurroundPan;         // _144
-    float mMainSend;            // _148
-    uint8_t _14C[0x158 - 0x14C];
-    float mOutputVol;  // _158
-    uint8_t _15C[0x190 - 0x15C];
-    float mOutputPan;          // _190
-    float mOutputSurroundPan;  // _194
-    float mOutputMainSend;     // _198
-    float mOutputFxSend;       // _19C
+    uint8_t _40[0xE8 - 0x40];
+    int8_t mPriority;          // _E8
+    int8_t mBiquadFilterType;  // _E9
+    uint8_t _EA[0xF4 - 0xEA];
+    int32_t mAutoStopCounter;  // _F4
+    uint8_t _F8[0x100 - 0xF8];
+    uint32_t mID;               // _100
+    int32_t mInstanceId;        // _104
+    float mInitialVolume;       // _108
+    float mPitch;               // _10C
+    float mLpfFreq;             // _110
+    float mBiquadFilterParam;   // _114
+    uint32_t mOutputLine;       // _118
+    float mVolume;              // _11C
+    float mVolumeTarget;        // _120
+    int32_t mVolumeFrames;      // _124
+    int32_t mVolumeCounter;     // _128
+    nn::atk::MixMode mMixMode;  // _12C
+    float mPan;                 // _130
+    float mSurroundPan;         // _134
+    float mMainSend;            // _138
+    float mFxSend[3];           // _13C
+
+    // Only the TV output has speaker balance parameters, but the accessors index this array with
+    // the output device.
+    OutputParam mOutputParam[1];  // _148
+
+    uint8_t _198[0x1E0 - 0x198];
 
     static uint64_t g_LastInstanceId;
 };
+static_assert(sizeof(BasicSound) == 0x1E0, "nn::atk::detail::BasicSound size mismatch");
 }  // namespace detail
 }  // namespace nn::atk
