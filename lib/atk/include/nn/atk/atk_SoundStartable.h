@@ -22,10 +22,11 @@ public:
 
     virtual ~SoundStartable();
 
-    /// Sets up the sound with the given id on the given handle.
-    virtual StartResult detail_SetupSound(nn::atk::SoundHandle* handle, uint32_t id, bool holdFlag,
-                                          const char* soundName,
-                                          nn::atk::SoundStartable::StartInfo const* startInfo) = 0;
+    /// Sets up the sound with the given id on the given handle. The result is narrowed to
+    /// StartResult by the callers.
+    virtual uint64_t detail_SetupSound(nn::atk::SoundHandle* handle, uint32_t id, bool holdFlag,
+                                       const char* soundName,
+                                       nn::atk::SoundStartable::StartInfo const* startInfo) = 0;
 
     /// Starts the sound with the given id.
     StartResult StartSound(nn::atk::SoundHandle* handle, uint32_t id,
