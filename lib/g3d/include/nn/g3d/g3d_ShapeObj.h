@@ -1,0 +1,64 @@
+/**
+ * @brief Shape object of a model.
+ */
+
+#pragma once
+
+#include <cstdint>
+
+#include <nn/g3d/g3d_ResShape.h>
+#include <nn/gfx/detail/gfx_Buffer-api.nvn.8.h>
+#include <nn/gfx/gfx_Common.h>
+#include <nn/util/util_MathTypes.h>
+
+namespace nn::g3d {
+
+class SkeletonObj;
+
+/// The shape object of a model.
+class ShapeObj {  // reconstructed from the SDK functions that use it
+public:
+    enum Flag {
+        Flag_BlockBuffer = 1 << 0,
+    };
+
+    /// Calculates the shader data of the shape for the given view and LOD level from the given view
+    /// matrix.
+    void CalculateShape(int viewIndex, const nn::util::neon::MatrixRowMajor4x3fType& viewMtx,
+                        int lodLevel);
+    /// Calculates the bounding sphere of the shape for the given LOD level.
+    void CalculateBounding(const SkeletonObj* skeleton, int lodLevel);
+    /// Calculates the bounding spheres of the shape's sub meshes for the given LOD level.
+    void CalculateSubMeshBounding(const SkeletonObj* skeleton, int lodLevel);
+
+private:
+    /// The shader data of one shape block. The trailing region holds the shape's parameters, which
+    /// CalculateShape copies from mShapeParamData.
+    struct Block {
+        nn::util::neon::MatrixColumnMajor4x3fType mMtx;  // 0x00
+        uint32_t mShapeFlags;                            // 0x30
+        uint8_t _34[0xc];                                // 0x34
+        uint8_t mParams[0xc0];                           // 0x40
+    };
+    static_assert(sizeof(Block) == 0x100, "nn::g3d::ShapeObj::Block size mismatch");
+
+    ResShape* mResShape;                                                   // 0x00
+    uint32_t mFlags;                                                       // 0x08
+    uint8_t _0c;                                                           // 0x0c
+    bool mSplitBlockBuffer;                                                // 0x0d
+    uint8_t mNumView;                                                      // 0x0e
+    uint8_t mNumLod;                                                       // 0x0f
+    uint8_t _10[0x10];                                                     // 0x10
+    nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* mBlockBuffer;  // 0x20
+    void* _28;                                                             // 0x28
+    void* _30;                                                             // 0x30
+    void* _38;                                                             // 0x38
+    void* _40;                                                             // 0x40
+    void* mShapeParamData;                                                 // 0x48
+    uint64_t mShapeParamSize;                                              // 0x50
+    void* _58;                                                             // 0x58
+    void* mBuffer;                                                         // 0x60
+};
+static_assert(sizeof(ShapeObj) == 0x68, "nn::g3d::ShapeObj size mismatch");
+
+}  // namespace nn::g3d
