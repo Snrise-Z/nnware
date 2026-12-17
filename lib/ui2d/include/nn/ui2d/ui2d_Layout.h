@@ -20,10 +20,12 @@ namespace nn::ui2d {
 class AnimResource;
 class AnimTransform;
 class BuildResultInformation;
+class ControlCreator;
 class DrawInfo;
 class GraphicsResource;
 class Pane;
 class ResourceAccessor;
+class TextSearcher;
 struct BuildArgSet;
 struct BuildResSet;
 
@@ -38,6 +40,12 @@ public:
         uint64_t _18;       // 0x18
         uint64_t _20;       // 0x20
         uint64_t _28;       // 0x28
+    };
+
+    /// Options that control how a layout is built from a named resource.
+    struct BuildOption {
+        /// Copied into the build arguments that Layout::BuildImpl() receives.
+        bool mIsParts;  // 0x00
     };
 
     Layout();
@@ -69,6 +77,12 @@ public:
     virtual Layout* BuildPartsLayout(BuildResultInformation*, gfx::Device*, const char*,
                                      const PartsBuildDataSet&, const BuildArgSet&);
     virtual void CalculateImpl(DrawInfo&, bool);
+
+    /// Builds the layout named @a name into @a resultInfo and returns whether it succeeded.
+    bool BuildWithName(BuildResultInformation* resultInfo, gfx::Device* device,
+                       ResourceAccessor* resourceAccessor, ControlCreator* controlCreator,
+                       TextSearcher* textSearcher, const BuildOption& option, const char* name,
+                       bool flag);
 
     static void SetAllocator(void* (*)(size_t, size_t, void*), void (*)(void*, void*), void*);
     static void* AllocateMemory(size_t, size_t);
