@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include <nn/util/util_MathTypes.h>
+
 namespace nn::g3d {
 
 class MaterialObj;
@@ -18,6 +20,16 @@ public:
     int32_t GetNumShapes() const { return m_NumShapes; }
 
     int32_t get_8c() const { return _8c; }
+
+    /// Calculates the world matrices of the skeleton for the given LOD level.
+    void CalculateSkeleton(int lodLevel);
+    /// Calculates the shapes of the given view and LOD level for the given view matrix.
+    void CalculateView(int viewIndex, const nn::util::neon::MatrixRowMajor4x3fType& viewMtx,
+                       int lodLevel);
+    /// Calculates the shapes of the given LOD level from the current world matrices.
+    void CalculateShape(int lodLevel);
+    /// Converts the changed parameters of every material for the given LOD level.
+    void CalculateMaterial(int lodLevel);
 
 private:
     struct InitializeArgument;
