@@ -5,7 +5,6 @@
 
 #pragma once
 
-
 namespace nn {
 namespace gfx {
 class DescriptorSlot;
@@ -53,6 +52,9 @@ enum BufferSwapMode : int;
 
 /// Result of calculating one emitter.
 enum EmitterCalculationResult : int;
+
+/// Index of a custom shader constant buffer.
+enum CustomShaderConstantBufferIndex : int;
 
 /// Shader stage an emitter is drawn with.
 enum ShaderType : int;
