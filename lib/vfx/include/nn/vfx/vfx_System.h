@@ -94,6 +94,15 @@ public:
     void RegisterSamplerToDescriptorPool(bool (*)(gfx::DescriptorSlot*, const gfx::Sampler&, void*),
                                          void*);
 
+    /// Stores the host address and the size in bytes of the common custom shader constant buffer
+    /// with the given index. The custom shaders bind the buffer through
+    /// BindCustomShaderUniformBlock().
+    void SetCommonCustomShaderConstantBuffer(CustomShaderConstantBufferIndex index,
+                                             void* host_address, unsigned long size) {
+        mCommonCustomShaderConstantBufferHosts[index] = host_address;
+        mCommonCustomShaderConstantBufferSizes[index] = size;
+    }
+
     /// Returns the number of resource slots the system was initialized with.  Slots 0 to 0x1f are
     /// reserved by the system itself, the remaining slots hold the resources the game entered.
     int GetResourceCount() const { return mResourceCount; }

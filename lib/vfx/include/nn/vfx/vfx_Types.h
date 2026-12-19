@@ -57,6 +57,9 @@ enum EmitterCalculationResult : int;
 /// Index of a custom shader constant buffer.
 enum CustomShaderConstantBufferIndex : int;
 
+/// Which custom shader texture a sampler slot of a custom shader samples.
+enum CustomShaderTextureType : int;
+
 /// Shader stage an emitter is drawn with.
 enum ShaderType : int;
 
