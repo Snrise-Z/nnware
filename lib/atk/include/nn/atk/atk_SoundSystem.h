@@ -35,6 +35,15 @@ public:
 
     /// Whether the effect chain of the aux bus has finished clearing.
     static bool IsClearEffectFinished(nn::atk::AuxBus bus, nn::atk::OutputDevice device);
+
+    /// Number of samples the audio renderer produces per frame.
+    static int32_t GetRendererSampleCount();
+
+    /// Maximum number of channels the audio renderer can output.
+    static int32_t GetRendererChannelCountMax();
+
+    /// Size of the circular buffer that the audio renderer writes its output to.
+    static uint64_t GetCircularBufferSinkBufferSize();
 };
 
 }  // namespace nn::atk

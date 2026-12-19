@@ -19,6 +19,11 @@ public:
 
     int32_t GetNumShapes() const { return m_NumShapes; }
 
+    /// Returns the material at the given index. Defined out of line because the material object is
+    /// only forward declared here, so that including this header does not also pull in the
+    /// material object's definition.
+    MaterialObj* GetMaterialObj(int32_t index) const;
+
     int32_t get_8c() const { return _8c; }
 
     /// Calculates the world matrices of the skeleton for the given LOD level.

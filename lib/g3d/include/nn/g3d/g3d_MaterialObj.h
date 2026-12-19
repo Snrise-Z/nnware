@@ -68,5 +68,6 @@ private:
     /// Invoked whenever a texture binding changes.
     void (*mTextureViewChangeCallback)(MaterialObj*, int32_t);  // 0x78
 };
+static_assert(sizeof(MaterialObj) == 0x80, "nn::g3d::MaterialObj size mismatch");
 
 }  // namespace nn::g3d
