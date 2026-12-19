@@ -1,16 +1,9 @@
+/**
+ * @file g3d_World.h
+ * @brief World matrix calculation of a skeleton.
+ */
+
 #pragma once
 
-namespace nn::g3d {
-
-class WorldMtxManip;
-
-class ICalculateWorldCallback {
-public:
-    // TODO
-    struct CallbackArg;
-
-    virtual ~ICalculateWorldCallback() = 0;
-    virtual void Exec(CallbackArg& arg, WorldMtxManip& manip) = 0;
-};
-
-}  // namespace nn::g3d
+#include <nn/g3d/g3d_ICalculateWorldCallback.h>
+#include <nn/g3d/g3d_WorldMtxManip.h>

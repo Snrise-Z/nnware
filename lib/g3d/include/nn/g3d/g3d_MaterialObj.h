@@ -43,6 +43,11 @@ public:
     /// Patches the pointers of the copied shader parameters that reference another parameter.
     void InitializeDependPointer();
 
+    /// The application data that is attached to the material.
+    void* GetUserData() const { return mUserData; }
+    /// Attaches application data to the material.
+    void SetUserData(void* userData) { mUserData = userData; }
+
 private:
     const ResMaterial* mResMaterial;  // 0x00
     uint16_t mFlags;                  // 0x08
