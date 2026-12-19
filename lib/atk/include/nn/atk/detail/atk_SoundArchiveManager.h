@@ -18,23 +18,22 @@ class AddonSoundArchiveContainer;
 class SoundArchiveManager {
 public:
     SoundArchiveManager();
+    ~SoundArchiveManager();
 
-    virtual ~SoundArchiveManager();
-
-    void Initialize(nn::atk::SoundArchive const*, nn::atk::SoundDataManager const*);
-    void ChangeTargetArchive(char const*);
+    void Initialize(const SoundArchive*, const SoundDataManager*);
+    void ChangeTargetArchive(const char*);
     void Finalize();
     bool IsAvailable() const;
-    nn::atk::detail::AddonSoundArchiveContainer* GetAddonSoundArchive(char const*) const;
+    AddonSoundArchiveContainer* GetAddonSoundArchive(const char*) const;
 
-    uint64_t _8;
-    uint64_t* _10;
-    nn::atk::detail::AddonSoundArchiveContainer* _18;
-    uint64_t* _20;
-    nn::atk::SoundArchive* mSoundArchive;  // _28
-    uint64_t _30;
-    uint64_t _38;
-    uint64_t _40;
+    const SoundArchive* mSoundArchive;          // 0x00
+    const SoundDataManager* mSoundDataManager;  // 0x08
+    uint8_t _10[0x10];                          // 0x10
+    uint64_t _20;                               // 0x20
+    uint64_t _28;                               // 0x28
 };
+static_assert(sizeof(SoundArchiveManager) == 0x30,
+              "nn::atk::detail::SoundArchiveManager size mismatch");
+
 }  // namespace detail
 }  // namespace nn::atk

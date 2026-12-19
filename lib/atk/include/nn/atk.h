@@ -45,6 +45,9 @@ public:
     /// Reads the player information out of the archive. Returns whether it could be read.
     bool ReadSoundArchivePlayerInfo(SoundArchivePlayerInfo*) const;
 
+    /// Number of files the archive contains.
+    uint32_t detail_GetFileCount() const;
+
     /// Address of the file with the given id; null if the files are not loaded into memory.
     virtual const void* detail_GetFileAddress(uint32_t id) const = 0;
 
