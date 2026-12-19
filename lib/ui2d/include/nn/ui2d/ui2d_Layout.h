@@ -8,7 +8,6 @@
 #include <cstdint>
 #include <nn/font/font_Util.h>
 #include <nn/gfx/gfx_Device.h>
-#include <nn/ui2d/ui2d_LayoutNameView.h>
 #include <nn/ui2d/ui2d_Types.h>
 
 namespace nn::font {
@@ -97,21 +96,25 @@ public:
 
     const Size& GetSize() const { return mSize; }
 
+    /// The name of the layout resource the layout was built from.
+    const char* GetName() const { return mName; }
+
+    uint64_t _8;        // 0x08
+    uint64_t _10;       // 0x10
+    Pane* mPane;        // 0x18
+    uint64_t _20;       // 0x20
+    Size mSize;         // 0x28
+    const char* mName;  // 0x30
+    uint64_t _38;       // 0x38
+    uint64_t _40;       // 0x40
+    uint64_t _48;       // 0x48
+    uint64_t _50;       // 0x50
+
 private:
-    uint64_t _8;
-    uint64_t _10;
-    Pane* mPane;
-    uint64_t _20;
-    Size mSize;  // 0x28
-    uint64_t _30;
-
-    uint64_t _40;
-    uint64_t _48;
-    uint64_t _50;
-    uint64_t _58;
-
     static void* (*g_pAllocateFunction)(size_t, size_t, void*);
     static void (*g_pFreeFunction)(void*, void*);
     static void* g_pAllocateUserData;
 };
+static_assert(offsetof(Layout, mSize) == 0x28, "nn::ui2d::Layout size offset mismatch");
+static_assert(offsetof(Layout, mName) == 0x30, "nn::ui2d::Layout name offset mismatch");
 }  // namespace nn::ui2d

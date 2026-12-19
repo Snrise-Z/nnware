@@ -14,6 +14,7 @@
 namespace nn::g3d {
 
 class SkeletonObj;
+class Sphere;
 
 /// The shape object of a model.
 class ShapeObj {  // reconstructed from the SDK functions that use it
@@ -21,6 +22,17 @@ public:
     enum Flag {
         Flag_BlockBuffer = 1 << 0,
     };
+
+    /// The shape resource the object was initialized from.
+    ResShape* GetResShape() const { return mResShape; }
+
+    /// The bounding spheres of the shape, with two entries per LOD level: the bound transformed
+    /// by the skeleton and the bound in the shape's own space.
+    Sphere* GetBoundSphereArray() const { return mBoundSphereArray; }
+
+    /// The bounding sphere of every sub mesh of the shape, which CalculateSubMeshBounding()
+    /// calculates.
+    Sphere* GetSubMeshBoundSphereArray() const { return mSubMeshBoundSphereArray; }
 
     /// Calculates the shader data of the shape for the given view and LOD level from the given view
     /// matrix.
@@ -52,8 +64,8 @@ private:
     nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* mBlockBuffer;  // 0x20
     void* _28;                                                             // 0x28
     void* _30;                                                             // 0x30
-    void* _38;                                                             // 0x38
-    void* _40;                                                             // 0x40
+    Sphere* mBoundSphereArray;                                             // 0x38
+    Sphere* mSubMeshBoundSphereArray;                                      // 0x40
     void* mShapeParamData;                                                 // 0x48
     uint64_t mShapeParamSize;                                              // 0x50
     void* _58;                                                             // 0x58

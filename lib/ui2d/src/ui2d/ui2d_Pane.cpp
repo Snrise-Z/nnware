@@ -17,8 +17,4 @@ void Pane::CalculateContext::Set(const DrawInfo& drawInfo, const Layout* layout)
     mLayout = layout;
 }
 
-void Pane::m19(DrawInfo& drawInfo, CalculateContext& context, bool flag) {
-    Calculate(drawInfo, context, flag);
-}
-
 }  // namespace nn::ui2d

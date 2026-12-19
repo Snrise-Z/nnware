@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <nn/font/font_Util.h>
 #include <nn/gfx/gfx_Device.h>
 #include <nn/ui2d/ui2d_Types.h>
@@ -86,7 +87,10 @@ public:
     virtual void BindAnimation(AnimTransform*, bool, bool);
     virtual void UnbindAnimation(AnimTransform*, bool);
     virtual void UnbindAnimationSelf(AnimTransform*);
-    virtual void m19(DrawInfo&, CalculateContext&, bool);
+    /// Virtual entry in front of Calculate(); the base implementation forwards to Calculate().
+    virtual void CalculateForwarder(DrawInfo& drawInfo, CalculateContext& context, bool flag) {
+        Calculate(drawInfo, context, flag);
+    }
     virtual void Calculate(DrawInfo&, CalculateContext&, bool);
     virtual void Draw(DrawInfo&, gfx::CommandBuffer&);
     virtual void DrawSelf(DrawInfo&, gfx::CommandBuffer&);
@@ -151,6 +155,9 @@ public:
 
     Pane* GetParent() const { return mParent; }
 
+    const PaneList& GetChildList() const { return mChildList; }
+    PaneList& GetChildList() { return mChildList; }
+
 protected:
     virtual void LoadMtx(DrawInfo&);
     virtual Pane* FindPaneByNameRecursive(const char*);
@@ -185,19 +192,20 @@ private:
     void AllocateAndCopyAnimatedExtUserData(const ResExtUserDataList*);
     void CalculateGlobalMatrixSelf(CalculateContext&);
 
-    Pane* mParent;
-    PaneList mChildList;
-    util::Float3 mPosition;
-    util::Float3 mRotation;
-    util::Float2 mScale;
-    Size mSize;
-    uint8_t mFlags;
-    uint8_t mAlpha;
-    uint8_t mGlobalAlpha;
-    uint8_t mBasePosition;
-    uint8_t mFlagEx;
-    uint32_t mSystemDataFlags;
-    Layout* mLayout;
+public:
+    Pane* mParent;              // 0x18
+    PaneList mChildList;        // 0x20
+    util::Float3 mPosition;     // 0x30
+    util::Float3 mRotation;     // 0x3c
+    util::Float2 mScale;        // 0x48
+    Size mSize;                 // 0x50
+    uint8_t mFlags;             // 0x58
+    uint8_t mAlpha;             // 0x59
+    uint8_t mGlobalAlpha;       // 0x5a
+    uint8_t mBasePosition;      // 0x5b
+    uint8_t mFlagEx;            // 0x5c
+    uint32_t mSystemDataFlags;  // 0x60
+    Layout* mLayout;            // 0x68
 
 protected:
     /// The pane's local matrix. Derived panes (e.g. the capture panes) set it directly when they
@@ -210,7 +218,10 @@ private:
     void* mAnimExtUserData;
     char mPanelName[25];
     char mUserData[9];
-    uint16_t _da;
-    uint32_t _dc;
 };
+static_assert(sizeof(Pane) == 0xe0, "nn::ui2d::Pane size mismatch");
+static_assert(offsetof(Pane, mParent) == 0x18, "nn::ui2d::Pane parent offset mismatch");
+static_assert(offsetof(Pane, mChildList) == 0x20, "nn::ui2d::Pane child list offset mismatch");
+static_assert(offsetof(Pane, mBasePosition) == 0x5b,
+              "nn::ui2d::Pane base position offset mismatch");
 }  // namespace nn::ui2d
