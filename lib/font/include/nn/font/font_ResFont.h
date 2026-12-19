@@ -21,10 +21,6 @@ public:
     void SetResource(nn::gfx::Device* device, void* resource,
                      nn::gfx::TMemoryPool<nn::gfx::ApiVariationNvn8>* pool, int64_t size,
                      uint64_t offset);
-
-private:
-    /// The remainder of the resource font's internal state.
-    uint8_t _10[0xa8 - sizeof(ResFontBase)];  // 0x10
 };
 
 }  // namespace nn::font
