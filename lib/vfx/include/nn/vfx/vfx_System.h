@@ -158,7 +158,15 @@ public:
     uint32_t mParticleCount3;          // 0x1288
     uint32_t mParticleCount4;          // 0x128c
 
-    uint8_t _1290[0x1708 - 0x1290];  // 0x1290
+    uint8_t _1290[0x1378 - 0x1290];  // 0x1290
+    /// The host addresses of the common custom shader constant buffers, indexed by
+    /// CustomShaderConstantBufferIndex.
+    void* mCommonCustomShaderConstantBufferHosts[5];  // 0x1378
+    /// The sizes in bytes of the common custom shader constant buffers, indexed by
+    /// CustomShaderConstantBufferIndex.
+    unsigned long mCommonCustomShaderConstantBufferSizes[5];  // 0x13a0
+
+    uint8_t _13c8[0x1708 - 0x13c8];  // 0x13c8
 };
 
 static_assert(offsetof(System, mCoreCount) == 0x08, "System core count offset mismatch");
@@ -180,5 +188,9 @@ static_assert(offsetof(System, mDrawEmitterProfilerCallback) == 0x11e0,
               "System draw emitter profiler callback offset mismatch");
 static_assert(offsetof(System, mEmitterSetCount) == 0x1260, "System emitter set count offset");
 static_assert(offsetof(System, mParticleCount4) == 0x128c, "System particle count offset");
+static_assert(offsetof(System, mCommonCustomShaderConstantBufferHosts) == 0x1378,
+              "System common custom shader constant buffer host offset mismatch");
+static_assert(offsetof(System, mCommonCustomShaderConstantBufferSizes) == 0x13a0,
+              "System common custom shader constant buffer size offset mismatch");
 static_assert(sizeof(System) == 0x1708, "System size mismatch");
 }  // namespace nn::vfx
