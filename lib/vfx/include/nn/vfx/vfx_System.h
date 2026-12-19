@@ -94,7 +94,53 @@ public:
     void RegisterSamplerToDescriptorPool(bool (*)(gfx::DescriptorSlot*, const gfx::Sampler&, void*),
                                          void*);
 
-    uint8_t _8[0x1258];  // 0x08
+    /// Returns the number of resource slots the system was initialized with.  Slots 0 to 0x1f are
+    /// reserved by the system itself, the remaining slots hold the resources the game entered.
+    int GetResourceCount() const { return mResourceCount; }
+
+    /// Returns the resource in the slot with the given resource id; the slot is loaded without a
+    /// range check, so the id has to be a valid slot of the resource table.
+    Resource* GetResource(int resourceId) const { return mResources[resourceId]; }
+
+    /// Returns the number of cores the system keeps per-core render state for.
+    int GetCoreCount() const { return mCoreCount; }
+
+    // The system also keeps the state of the emitter sets, emitters and particles it owns.  Only
+    // the parts that are read outside of the library are modelled member by member; the rest is
+    // kept as untyped storage so that the offsets stay exact.
+
+    /// The number of cores the system has per-core render state for, taken from the config.
+    int mCoreCount;            // 0x08
+    uint8_t _0c[0x10 - 0x0c];  // 0x0c
+    /// The per-core render state of the system, one entry per core.
+    ParticleSystemCoreState* mCoreStates;  // 0x10
+    /// The size in bytes of the per-core render state buffer.
+    uint64_t mCoreStatesBufferSize;  // 0x18
+    /// The draw parameters the emitters of a core are drawn with, one per core.
+    DrawParameterArg* mCoreDrawParameters;  // 0x20
+    /// The size in bytes of the draw parameter buffer.
+    uint64_t mCoreDrawParametersBufferSize;  // 0x28
+    uint8_t _30[0x35 - 0x30];                // 0x30
+    /// Whether the emitters are calculated in batches with the compute shaders.
+    bool mEnableBatchProcessStreamOut;  // 0x35
+    uint8_t _36[0x64 - 0x36];           // 0x36
+    /// The number of resource slots of the system, including the 0x20 slots that are reserved by
+    /// the system itself.
+    int mResourceCount;        // 0x64
+    uint8_t _68[0x90 - 0x68];  // 0x68
+    /// The resources of the system, indexed by their resource id.
+    Resource** mResources;       // 0x90
+    uint8_t _98[0x1170 - 0x98];  // 0x98
+    /// The draw path flags the render state set callbacks were registered for, indexed by
+    /// DrawPathCallbackId.
+    DrawPathFlag mDrawPathFlags[8];  // 0x1170
+    uint8_t _1190[0x11a0 - 0x1190];  // 0x1190
+    /// The callbacks that set the render state of the emitters drawn on a draw path, indexed by
+    /// DrawPathCallbackId.
+    void (*mDrawPathRenderStateSetCallbacks[8])(RenderStateSetArg&);  // 0x11a0
+    /// The callback the system calls for every emitter it draws.
+    void (*mDrawEmitterProfilerCallback)(DrawEmitterProfilerArg&);  // 0x11e0
+    uint8_t _11e8[0x1260 - 0x11e8];                                 // 0x11e8
 
     // Per-frame emitter and particle statistics, accumulated while the emitter sets are
     // calculated.  The derived sead::ptcl::PtclSystem reads them from its base and mirrors them
@@ -115,6 +161,23 @@ public:
     uint8_t _1290[0x1708 - 0x1290];  // 0x1290
 };
 
+static_assert(offsetof(System, mCoreCount) == 0x08, "System core count offset mismatch");
+static_assert(offsetof(System, mCoreStates) == 0x10, "System core state offset mismatch");
+static_assert(offsetof(System, mCoreStatesBufferSize) == 0x18,
+              "System core state buffer size offset mismatch");
+static_assert(offsetof(System, mCoreDrawParameters) == 0x20,
+              "System core draw parameter offset mismatch");
+static_assert(offsetof(System, mCoreDrawParametersBufferSize) == 0x28,
+              "System core draw parameter buffer size offset mismatch");
+static_assert(offsetof(System, mEnableBatchProcessStreamOut) == 0x35,
+              "System batch process offset mismatch");
+static_assert(offsetof(System, mResourceCount) == 0x64, "System resource count offset mismatch");
+static_assert(offsetof(System, mResources) == 0x90, "System resource offset mismatch");
+static_assert(offsetof(System, mDrawPathFlags) == 0x1170, "System draw path flag offset mismatch");
+static_assert(offsetof(System, mDrawPathRenderStateSetCallbacks) == 0x11a0,
+              "System draw path callback offset mismatch");
+static_assert(offsetof(System, mDrawEmitterProfilerCallback) == 0x11e0,
+              "System draw emitter profiler callback offset mismatch");
 static_assert(offsetof(System, mEmitterSetCount) == 0x1260, "System emitter set count offset");
 static_assert(offsetof(System, mParticleCount4) == 0x128c, "System particle count offset");
 static_assert(sizeof(System) == 0x1708, "System size mismatch");

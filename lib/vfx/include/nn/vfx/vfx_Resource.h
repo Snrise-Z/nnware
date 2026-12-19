@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+
 #include <nn/g3d/g3d_ResFile.h>
 #include <nn/gfx/gfx_DescriptorSlot.h>
 #include <nn/gfx/gfx_Device.h>
@@ -58,6 +61,23 @@ public:
     bool IsExistChildEmitter(int) const;
     bool IsNeedFade(int) const;
     void OutputResourceInfo() const;
+
+    /// Returns whether the resource is set up.  The flag is set when the resource is constructed
+    /// and stays set while the resource exists.
+    bool IsValid() const { return mIsValid; }
+
+    /// Whether the graphics resources (the shaders and the emitter resources) of the resource are
+    /// bound from outside instead of being created by the resource: the resource does not create
+    /// its shaders and does not set up its emitter resources while the flag is set.
+    bool mUseExternalGraphics;  // 0x08
+    /// Whether the resource is set up.
+    bool mIsValid;              // 0x09
+    uint8_t _0a[0x540 - 0x0a];  // 0x0a
 };
+
+static_assert(offsetof(Resource, mUseExternalGraphics) == 0x08,
+              "Resource external graphics offset mismatch");
+static_assert(offsetof(Resource, mIsValid) == 0x09, "Resource validity offset mismatch");
+static_assert(sizeof(Resource) == 0x540, "Resource size mismatch");
 
 }  // namespace nn::vfx

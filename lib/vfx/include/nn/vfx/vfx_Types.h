@@ -36,6 +36,7 @@ struct EmitterCalculateLodArg;
 struct EmitterDrawCullArg;
 struct EmitterResource;
 struct EmitterSetResource;
+struct ParticleSystemCoreState;
 struct RenderStateSetArg;
 
 namespace detail {
