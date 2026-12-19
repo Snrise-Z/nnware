@@ -18,3 +18,5 @@ set_target_properties(nn_font PROPERTIES VERIFY_INTERFACE_HEADER_SETS ON)
 nnware_ver(nn_font)
 target_compile_options(nn_font PRIVATE ${NNWARE_COMPILE_FLAGS})
 nnware_header_verification_compile_options(nn_font)
+
+target_link_libraries(nn_font PUBLIC nn_gfx)
