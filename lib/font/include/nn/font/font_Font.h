@@ -17,6 +17,8 @@ public:
     Font();
     ~Font() override;
 
+    void Finalize(nn::gfx::Device* device) override;
+
 private:
     uint16_t _08;  // 0x08
 };

@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include <nn/font/font_FontBase.h>
+#include <nn/font/font_Font.h>
 #include <nn/gfx/gfx_Common.h>
 #include <nn/gfx/gfx_DescriptorSlot.h>
 #include <nn/gfx/gfx_Texture.h>
@@ -12,8 +12,11 @@
 namespace nn::font {
 
 /// Base class of the fonts stored in a resource archive.
-class ResFontBase : public FontBase {
+class ResFontBase : public Font {
 public:
+    int32_t GetWidth() const override;
+    int32_t GetHeight() const override;
+
     /// Registers the font's texture views with the graphics device's descriptor pool.
     void RegisterTextureViewToDescriptorPool(
         bool (*callback)(nn::gfx::DescriptorSlot*,

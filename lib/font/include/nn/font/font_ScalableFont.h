@@ -31,6 +31,9 @@ public:
     ScalableFont();
     ~ScalableFont() override;
 
+    int32_t GetWidth() const override;
+    int32_t GetHeight() const override;
+
     void Initialize(const InitializeArg& arg);
 
     /// Re-registers the glyphs of the alternate character set.

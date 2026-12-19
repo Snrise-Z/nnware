@@ -4,7 +4,9 @@
 
 #pragma once
 
+#include <cstdint>
 #include <nn/font/font_Util.h>
+#include <nn/gfx/gfx_Device.h>
 
 namespace nn::font {
 
@@ -15,6 +17,14 @@ public:
 
     FontBase() = default;
     virtual ~FontBase() = default;
+
+    /// Releases the font's graphics resources.
+    virtual void Finalize(nn::gfx::Device* device) = 0;
+
+    /// @return the width of the font in pixels.
+    virtual int32_t GetWidth() const = 0;
+    /// @return the height of the font in pixels.
+    virtual int32_t GetHeight() const = 0;
 };
 
 }  // namespace nn::font

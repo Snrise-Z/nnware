@@ -24,7 +24,7 @@ public:
 
 private:
     /// The remainder of the resource font's internal state.
-    uint8_t _08[0xa8 - sizeof(ResFontBase)];  // 0x08
+    uint8_t _10[0xa8 - sizeof(ResFontBase)];  // 0x10
 };
 
 }  // namespace nn::font
