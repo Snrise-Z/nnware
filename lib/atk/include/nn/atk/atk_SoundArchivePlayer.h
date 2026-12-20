@@ -9,6 +9,7 @@
 #include <nn/audio.h>
 
 #include <nn/atk/atk_SoundPlayer.h>
+#include <nn/atk/atk_SoundStartable.h>
 #include <nn/atk/detail/atk_AdvancedWaveSoundRuntime.h>
 #include <nn/atk/detail/atk_SequenceSoundRuntime.h>
 #include <nn/atk/detail/atk_SoundArchiveManager.h>
@@ -24,7 +25,7 @@ namespace detail {
 class AddonSoundArchiveContainer;
 }
 
-class SoundArchivePlayer {
+class SoundArchivePlayer : public SoundStartable {
 public:
     /// Buffers and archives the sound archive player is initialized with.
     struct InitializeParam {
@@ -50,6 +51,12 @@ public:
     SoundArchivePlayer();
 
     virtual ~SoundArchivePlayer();
+
+    /// Sets up the sound with the given id on the given handle. The result is a StartResult
+    /// widened to the type the SoundStartable interface uses.
+    uint64_t detail_SetupSound(nn::atk::SoundHandle* handle, uint32_t id, bool holdFlag,
+                               const char* soundName,
+                               nn::atk::SoundStartable::StartInfo const* startInfo) override;
 
     bool IsAvailable() const;
     bool Initialize(const InitializeParam& param);

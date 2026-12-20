@@ -54,8 +54,9 @@ enum BufferSwapMode : int;
 /// Result of calculating one emitter.
 enum EmitterCalculationResult : int;
 
-/// Index of a custom shader constant buffer.
-enum CustomShaderConstantBufferIndex : int;
+/// Index of a custom shader constant buffer. The original enum is unsigned, so the library
+/// widens the index to an address offset as an unsigned value.
+enum CustomShaderConstantBufferIndex : unsigned int;
 
 /// Which custom shader texture a sampler slot of a custom shader samples.
 enum CustomShaderTextureType : int;
