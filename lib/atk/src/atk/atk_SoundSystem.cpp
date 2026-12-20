@@ -11,6 +11,13 @@
 
 namespace nn::atk {
 
+/// Whether the sound system has been initialized.
+bool sIsInitialized = false;
+
+bool SoundSystem::IsInitialized() {
+    return sIsInitialized;
+}
+
 bool SoundSystem::AppendEffect(nn::atk::AuxBus bus, nn::atk::EffectBase* effect, void* buffer,
                                uint64_t bufferSize, nn::atk::OutputDevice device) {
     switch (effect->GetSampleRate()) {

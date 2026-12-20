@@ -19,7 +19,7 @@ public:
 
     void Update();
     uint64_t GetRequiredStreamBufferSize(const SoundArchive* archive) const;
-    static uint64_t GetRequiredStreamBufferTimes(const SoundArchive* archive);
+    static int32_t GetRequiredStreamBufferTimes(const SoundArchive* archive);
     /// Total stream cache size for the archive, given the cache size of one stream.
     static uint64_t GetRequiredStreamCacheSize(const SoundArchive* archive, uint64_t cacheSize);
     static uint64_t GetRequiredStreamInstanceSize(int count);

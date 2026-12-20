@@ -26,12 +26,35 @@ class AddonSoundArchiveContainer;
 
 class SoundArchivePlayer {
 public:
+    /// Buffers and archives the sound archive player is initialized with.
+    struct InitializeParam {
+        const SoundArchive* mSoundArchive;          // 0x00
+        const SoundDataManager* mSoundDataManager;  // 0x08
+        void* mMemory;                              // 0x10
+        uint64_t mMemorySize;                       // 0x18
+        void* mStreamBuffer;                        // 0x20
+        uint64_t mStreamBufferSize;                 // 0x28
+        void* mStreamCache;                         // 0x30
+        uint64_t mStreamCacheSize;                  // 0x38
+        bool mIsStreamInstanceMemoryAutoAllocated;  // 0x40
+        uint8_t _41[7];                             // 0x41
+        void* mStreamInstanceMemory;                // 0x48
+        uint64_t mStreamInstanceMemorySize;         // 0x50
+        uint64_t mUserParamSize;                    // 0x58
+        int32_t mAddonSoundArchiveCount;            // 0x60
+        uint8_t _64[4];                             // 0x64
+    };
+    static_assert(sizeof(InitializeParam) == 0x68,
+                  "nn::atk::SoundArchivePlayer::InitializeParam size mismatch");
+
     SoundArchivePlayer();
 
     virtual ~SoundArchivePlayer();
 
     bool IsAvailable() const;
+    bool Initialize(const InitializeParam& param);
     void Finalize();
+    void Update();
     void StopAllSound(int32_t, bool);
     void DisposeInstances();
 
@@ -43,7 +66,7 @@ public:
     static uint64_t GetRequiredMemSize(const SoundArchive* archive, uint64_t userParamSize,
                                        int32_t addonSoundArchiveCount);
     uint64_t GetRequiredStreamBufferSize(const SoundArchive* archive) const;
-    uint64_t GetRequiredStreamBufferTimes(const SoundArchive* archive) const;
+    int32_t GetRequiredStreamBufferTimes(const SoundArchive* archive) const;
 
     nn::atk::detail::SoundArchiveManager mArchiveManager;              // 0x08
     uint32_t mSoundPlayerCount;                                        // 0x38
@@ -65,6 +88,11 @@ public:
     bool mIsInitialized;                                               // 0x2b9
     bool mIsAdvancedWaveSoundEnabled;                                  // 0x2ba
     uint8_t _2bb[5];                                                   // 0x2bb
+
+private:
+    bool SetupMram(const SoundArchive* archive, void* memory, uint64_t memorySize,
+                   uint64_t userParamSize, int32_t addonSoundArchiveCount,
+                   void* streamInstanceMemory, uint64_t streamInstanceMemorySize);
 };
 static_assert(sizeof(SoundArchivePlayer) == 0x2c0, "nn::atk::SoundArchivePlayer size mismatch");
 
