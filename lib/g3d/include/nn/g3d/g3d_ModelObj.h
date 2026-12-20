@@ -26,6 +26,10 @@ class Sphere;
 /// it owns are laid out inside the buffer by Initialize().
 class ModelObj {
 public:
+    /// Clears the members that Initialize() sets up later, so that a model object that was not
+    /// initialized yet can be destroyed and used by the visibility callbacks.
+    ModelObj();
+
     /// The data required to set up a model object. CalculateMemorySize() computes the size and the
     /// layout of the internal buffers; the caller then provides a buffer of that size to
     /// Initialize().
@@ -173,5 +177,9 @@ static_assert(offsetof(ModelObj, m_ShapeBufferSplit) == 0x19,
               "nn::g3d::ModelObj shape buffer split offset mismatch");
 static_assert(offsetof(ModelObj, m_BoundSphere) == 0x50,
               "nn::g3d::ModelObj bound sphere offset mismatch");
+
+inline ModelObj::ModelObj()
+    : m_ResModel(nullptr), m_UserData(nullptr), m_Buffer(nullptr), mBoneVisibilityCallback(nullptr),
+      mMaterialVisibilityCallback(nullptr), mEnableShapeUpdate(false) {}
 
 }  // namespace nn::g3d

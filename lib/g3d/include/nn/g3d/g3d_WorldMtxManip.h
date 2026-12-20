@@ -16,10 +16,9 @@ namespace nn::g3d {
 class WorldMtxManip {
 public:
     /// The world matrix of the bone that is currently calculated.
-    nn::util::neon::MatrixRowMajor4x4fType* mMatrix;  // 0x00
-    /// An opaque value the skeleton passes along with the bone; the skeleton world calculation
-    /// sets it to the address of the local scale of the bone.
-    uint64_t mValue;  // 0x08
+    nn::util::neon::MatrixRowMajor4x3fType* mMatrix;  // 0x00
+    /// The local scale of the bone that is currently calculated.
+    nn::util::Float3* mScale;  // 0x08
     /// The flags of the bone that is currently calculated.
     uint32_t* mFlags;  // 0x10
 };
