@@ -99,16 +99,20 @@ public:
     /// The name of the layout resource the layout was built from.
     const char* GetName() const { return mName; }
 
-    uint64_t _8;        // 0x08
-    uint64_t _10;       // 0x10
-    Pane* mPane;        // 0x18
-    uint64_t _20;       // 0x20
-    Size mSize;         // 0x28
-    const char* mName;  // 0x30
-    uint64_t _38;       // 0x38
-    uint64_t _40;       // 0x40
-    uint64_t _48;       // 0x48
-    uint64_t _50;       // 0x50
+    /// Looks up the layout resource of the layout named @a name.
+    /// @return the data of the layout resource, or null if the accessor has no such resource.
+    const void* GetLayoutResourceData(const char* name) const;
+
+    uint64_t _8;                          // 0x08
+    uint64_t _10;                         // 0x10
+    Pane* mPane;                          // 0x18
+    uint64_t _20;                         // 0x20
+    Size mSize;                           // 0x28
+    const char* mName;                    // 0x30
+    uint64_t _38;                         // 0x38
+    ResourceAccessor* mResourceAccessor;  // 0x40
+    uint64_t _48;                         // 0x48
+    uint64_t _50;                         // 0x50
 
 private:
     static void* (*g_pAllocateFunction)(size_t, size_t, void*);

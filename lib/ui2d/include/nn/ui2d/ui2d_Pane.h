@@ -149,6 +149,8 @@ public:
 
     void SetAlpha(uint8_t alpha) { mAlpha = alpha; }
 
+    uint8_t GetAlpha() const { return mAlpha; }
+
     uint8_t GetGlobalAlpha() const { return mGlobalAlpha; }
 
     const util::MatrixT4x3fType& GetMtx() const { return mMtx; }

@@ -24,7 +24,7 @@ void LoadArchiveShader(ShaderInfo*, gfx::Device*, void*, const void*, gfx::Memor
 void FreeArchiveShader(gfx::Device*, ShaderInfo*);
 void ConvertBlendsToArchiveShaderName(char*, int32_t, int32_t);
 bool ConvertArchiveShaderNameToBlends(int32_t*, int32_t*, const char*);
-int16_t SearchShaderVariationIndexFromTable(const void*, int32_t, int32_t);
+int32_t SearchShaderVariationIndexFromTable(const void*, int32_t, int32_t);
 void BindAnimation(AnimTransform*, Group*, bool);
 void UnbindAnimation(AnimTransform*, Group*);
 bool IsContain(const Pane*, const util::Float2&);
