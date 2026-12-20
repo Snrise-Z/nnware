@@ -48,7 +48,9 @@ public:
     uint8_t mTextureCount;  // 0xa9
     /// The number of shader parameters.
     uint16_t mShaderParamCount;  // 0xaa
-    uint8_t _ac[0x2];            // 0xac
+    /// When nonzero, CalculateMaterial() converts the material's shader parameters even if none of
+    /// the dirty flags are set.
+    uint16_t mShaderParamFlags;  // 0xac
     /// The size of the shader parameter data in bytes.
     uint16_t mShaderParamDataSize;  // 0xae
     uint8_t _b0[0x4];               // 0xb0

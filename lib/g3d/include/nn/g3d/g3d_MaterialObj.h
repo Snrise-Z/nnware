@@ -43,6 +43,10 @@ public:
     /// Patches the pointers of the copied shader parameters that reference another parameter.
     void InitializeDependPointer();
 
+    /// Converts the shader parameters that changed for the given LOD level into the material's
+    /// block buffer and clears the level's dirty bits.
+    void CalculateMaterial(int lodLevel);
+
     /// The material resource the object was initialized from.
     const ResMaterial* GetResMaterial() const { return mResMaterial; }
 
@@ -52,6 +56,13 @@ public:
     void SetUserData(void* userData) { mUserData = userData; }
 
 private:
+    /// The block buffer that holds the material's dynamic data for the given LOD level, or null if
+    /// the material has no block buffer.
+    nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* GetBuffer(int lodLevel);
+
+    template <bool isStatic>
+    void ConvertDirtyParams(void* buffer, uint32_t* dirtyParams);
+
     const ResMaterial* mResMaterial;  // 0x00
     uint16_t mFlags;                  // 0x08
     uint8_t mMaterialCount;           // 0x0a

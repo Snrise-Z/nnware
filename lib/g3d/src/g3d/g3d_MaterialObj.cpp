@@ -4,8 +4,17 @@
 
 #include <nn/g3d/g3d_ResMaterial.h>
 #include <nn/g3d/g3d_ResShaderParam.h>
+#include <nn/gfx/detail/gfx_Buffer-api.nvn.8.h>
 
 namespace nn::g3d {
+
+nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* MaterialObj::GetBuffer(int lodLevel) {
+    if ((mFlags & 1) == 0)
+        return nullptr;
+
+    nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* buffer = mBufferArray;
+    return buffer != nullptr ? buffer + lodLevel : nullptr;
+}
 
 // NON_MATCHING: the buffers' default reserved/offset members and their sizes are stored per
 // buffer instead of being grouped, and the registers differ; the resulting layout is identical.
@@ -92,6 +101,32 @@ bool MaterialObj::Initialize(const InitializeArgument& arg, void* buffer, size_t
     InitializeDependPointer();
 
     return true;
+}
+
+// NON_MATCHING: only the instruction selection for the 4*numWords byte count differs: the
+// original derives that count through a conditional select before the shift. The same range is
+// cleared.
+void MaterialObj::CalculateMaterial(int lodLevel) {
+    if (mBufferSize == 0)
+        return;
+
+    mFlagSet.Caclulate();
+
+    const uint32_t lodMask = 1u << lodLevel;
+    if (!mFlagSet.Test(lodMask) && mResMaterial->mShaderParamFlags == 0)
+        return;
+
+    void* mapped = GetBuffer(lodLevel)->Map();
+
+    mFlagSet.Reset(lodMask);
+    ConvertDirtyParams<false>(mapped, mFlagSet.GetDirtyParams(lodLevel));
+
+    const int32_t numWords = mFlagSet.GetNumWords();
+    if (numWords >= 1)
+        std::memset(mFlagSet.GetDirtyParams(lodLevel), 0, numWords * sizeof(uint32_t));
+
+    GetBuffer(lodLevel)->FlushMappedRange(0, mBufferSize);
+    GetBuffer(lodLevel)->Unmap();
 }
 
 // NON_MATCHING: the parameter fields and the shader parameter data are loaded in a different
