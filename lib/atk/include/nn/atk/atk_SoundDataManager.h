@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-#include <nn/atk/detail/SoundArchiveLoader.h>
+#include <nn/atk/detail/atk_SoundArchiveLoader.h>
 
 namespace nn::atk {
 
