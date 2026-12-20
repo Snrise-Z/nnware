@@ -34,6 +34,21 @@ public:
     /// calculates.
     Sphere* GetSubMeshBoundSphereArray() const { return mSubMeshBoundSphereArray; }
 
+    /// Whether the shape has a block buffer that stores its shader data.
+    bool IsBlockBufferValid() const { return (mFlags & Flag_BlockBuffer) != 0; }
+
+    /// The block buffer that holds the shader data of the given view and LOD level, or null if the
+    /// shape has no block buffer. When the block buffers are split per view, the buffer of the
+    /// given view is returned.
+    nn::gfx::detail::BufferImpl<nn::gfx::ApiVariationNvn8>* GetBlockBuffer(int viewIndex,
+                                                                           int lodLevel) const {
+        if (!IsBlockBufferValid() || mBlockBuffer == nullptr)
+            return nullptr;
+        if (mSplitBlockBuffer)
+            return &mBlockBuffer[mNumLod * viewIndex + lodLevel];
+        return &mBlockBuffer[lodLevel];
+    }
+
     /// Calculates the shader data of the shape for the given view and LOD level from the given view
     /// matrix.
     void CalculateShape(int viewIndex, const nn::util::neon::MatrixRowMajor4x3fType& viewMtx,
