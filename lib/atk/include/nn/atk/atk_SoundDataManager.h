@@ -7,18 +7,22 @@
 #include <cstdint>
 
 #include <nn/atk/detail/atk_SoundArchiveLoader.h>
+#include <nn/atk/detail/driver/atk_DisposeCallback.h>
+#include <nn/audio.h>
 
 namespace nn::atk {
 
 class SoundArchive;
 
-class SoundDataManager {
+/// Owns the file address table of the mounted sound archive and resolves the addresses the sound
+/// system loads the archive's files from.
+class SoundDataManager : public detail::driver::DisposeCallback, public detail::SoundArchiveLoader {
 public:
     /// Table of file addresses, indexed by file id.
     struct FileAddressTable {
         struct Entry {
-            const void* mAddress;  // 0x00
-            uint64_t _08;          // 0x08
+            const void* mAddress;                       // 0x00
+            nn::audio::MemoryPoolType mMemoryPoolType;  // 0x08
         };
 
         uint32_t mCount;  // 0x00
@@ -27,12 +31,13 @@ public:
     };
 
     SoundDataManager();
-    virtual ~SoundDataManager();
+    ~SoundDataManager() override;
 
-    virtual void InvalidateData(void const*, void const*);
-    virtual void SetFileAddressToTable(uint32_t, void const*);
-    virtual uint64_t GetFileAddressFromTable(uint32_t) const;
-    virtual uint32_t GetFileAddressImpl(uint32_t) const;
+    void InvalidateData(const void* start, const void* end) override;
+    const void* SetFileAddressToTable(uint32_t id, const void* address) override;
+    const void* GetFileAddressFromTable(uint32_t id) const override;
+    const void* GetFileAddressImpl(uint32_t id) const override;
+    nn::audio::MemoryPoolType* GetMemoryPoolType(uint32_t id) const override;
 
     /// Size of the memory buffer Initialize() requires for the given archive.
     uint64_t GetRequiredMemSize(const SoundArchive* archive) const;
@@ -41,15 +46,13 @@ public:
     /// Clears the file address table and unregisters the archive from the driver.
     void Finalize();
 
-    detail::SoundArchiveLoader& getSoundArchiveLoader() { return mSoundArchiveLoader; }
-    const detail::SoundArchiveLoader& getSoundArchiveLoader() const { return mSoundArchiveLoader; }
+    detail::SoundArchiveLoader& getSoundArchiveLoader() { return *this; }
+    const detail::SoundArchiveLoader& getSoundArchiveLoader() const { return *this; }
 
 private:
-    uint8_t _08[0x10];                               // 0x08
-    detail::SoundArchiveLoader mSoundArchiveLoader;  // 0x18
-    uint8_t _30[0x200];                              // 0x30
-    FileAddressTable* mFileAddressTable;             // 0x230
-    SoundArchive* mSoundArchive;                     // 0x238
+    uint8_t _30[0x200];                   // 0x30
+    FileAddressTable* mFileAddressTable;  // 0x230
+    SoundArchive* mSoundArchive;          // 0x238
 };
 static_assert(sizeof(SoundDataManager) == 0x240, "nn::atk::SoundDataManager size mismatch");
 

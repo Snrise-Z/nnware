@@ -25,7 +25,7 @@ bool SoundDataManager::Initialize(const SoundArchive* archive, void* memory, uin
     for (uint32_t i = 0; i < mFileAddressTable->mCount; ++i)
         mFileAddressTable->mEntries[i].mAddress = nullptr;
 
-    mSoundArchiveLoader.SetSoundArchive(archive);
+    SetSoundArchive(archive);
 
     detail::DriverCommand* commandManager = detail::DriverCommand::GetInstance();
     detail::SoundDataManagerCommand* command = static_cast<detail::SoundDataManagerCommand*>(

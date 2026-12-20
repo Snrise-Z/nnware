@@ -39,7 +39,10 @@ public:
     uint8_t _4c[0x4];    // 0x4c
     /// The work size in bytes of the system's static buffers.
     uint64_t mSystemWorkSize;  // 0x50
-    uint8_t _58[0x38];         // 0x58
+    uint8_t _58[0x28];         // 0x58
+    /// The number of emitter groups the system keeps emitter sets for.
+    int32_t mEmitterGroupCount;  // 0x80
+    uint8_t _84[0xc];            // 0x84
 };
 static_assert(sizeof(Config) == 0x90, "nn::vfx::Config size mismatch");
 
